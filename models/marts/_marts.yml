@@ -1,0 +1,17 @@
+version: 2
+models:
+  - name: dim_customers
+    description: One row per customer with subscription and support-ticket rollups.
+    columns:
+      - name: customer_id
+        tests: [unique, not_null]
+      - name: customer_status
+        tests:
+          - accepted_values: {values: ["active", "churned"]}
+  - name: fct_mrr
+    description: Monthly recurring revenue, new and churned MRR by product line.
+    tests:
+      - dbt_utils_free_unique_combo:
+          columns: ["month_start", "product_line"]
+  - name: fct_collections
+    description: Monthly billed vs collected revenue and failed-payment rate.
