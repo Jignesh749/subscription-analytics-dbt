@@ -1,0 +1,21 @@
+name: subscription_analytics
+version: "1.0.0"
+config-version: 2
+profile: subscription_analytics
+model-paths: ["models"]
+seed-paths: ["seeds"]
+test-paths: ["tests"]
+snapshot-paths: ["snapshots"]
+macro-paths: ["macros"]
+models:
+  subscription_analytics:
+    staging:
+      +materialized: view
+    intermediate:
+      +materialized: ephemeral
+    marts:
+      +materialized: table
+seeds:
+  subscription_analytics:
+    +column_types:
+      end_date: varchar
