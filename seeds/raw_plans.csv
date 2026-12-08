@@ -1,0 +1,6 @@
+plan_id,plan_name,product_line,list_price
+P100,Fibre 100,internet,55.0
+P500,Fibre 500,internet,75.0
+P1G,Fibre 1 Gig,internet,95.0
+M5,Mobile 5GB,mobile,25.0
+M20,Mobile 20GB,mobile,40.0
